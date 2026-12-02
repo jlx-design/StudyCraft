@@ -1,0 +1,17 @@
+{
+  "name": "StudyCraft",
+  "short_name": "StudyCraft",
+  "description": "Learn. Master. Compete. A learning app for medical and allied-health students.",
+  "id": "/StudyCraft/",
+  "start_url": "/StudyCraft/",
+  "scope": "/StudyCraft/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0F6B",
+  "theme_color": "#0A0F6B",
+  "icons": [
+    { "src": "/StudyCraft/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "/StudyCraft/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" },
+    { "src": "/StudyCraft/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ]
+}
