@@ -1,11 +1,13 @@
 {
-  "name": "studify",
+  "name": "studycraft",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:pages": "STATIC_BUILD=1 vite build --base /StudyCraft/ && node scripts/publish-docs.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

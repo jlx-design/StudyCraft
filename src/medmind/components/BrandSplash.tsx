@@ -18,7 +18,7 @@ export default function BrandSplash({ onDone }: { onDone: () => void }) {
           </svg>
           <Logo size={104} />
         </div>
-        <h1>Studify</h1>
+        <h1>StudyCraft</h1>
         <h2 style={{ color: 'var(--amber-400)' }}>Learn. Master. Compete.</h2>
       </div>
       <button className="btn btn--ghost" onClick={onDone}>Skip</button>

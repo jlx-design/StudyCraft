@@ -56,7 +56,7 @@ export default function ExtraCourses({ isGuest }: { isGuest: boolean }) {
     <div className="stack" style={{ gap: 'var(--space-4)' }}>
       <Link to="/learn" className="muted" style={{ color: 'inherit' }}>Back to My Learning</Link>
       <h1>Extra courses</h1>
-      <p className="muted">Free courses from other websites to build skills beyond your programme. They open in a new tab, and any certificate is issued by that website, not by Studify. Rules can change, so read each course page before you start.</p>
+      <p className="muted">Free courses from other websites to build skills beyond your programme. They open in a new tab, and any certificate is issued by that website, not by StudyCraft. Rules can change, so read each course page before you start.</p>
       {rows && rows.length > 0 && !isGuest && <p><strong>{done}</strong> of {rows.length} completed</p>}
       <div className="row" style={{ justifyContent: 'flex-start', gap: 8, flexWrap: 'wrap' }} role="group" aria-label="Filter by topic">
         {cats.map(k => <button key={k} className={cat === k ? 'btn btn--amber' : 'btn'} style={{ minHeight: 38, padding: '0 14px', fontSize: 14 }} aria-pressed={cat === k} onClick={() => setCat(k)}>{k === 'all' ? 'All' : CATEGORY[k]}</button>)}</div>

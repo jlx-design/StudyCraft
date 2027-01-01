@@ -7,7 +7,7 @@ function inline(s: string): ReactNode[] {
 export default function Markdown({ text }: { text: string }) {
   return (
     <div className="stack" style={{ gap: 12 }}>
-      {text.replace(/\r/g, '').split(/\n{2,}/).map((block, i) => {
+      {text.replace(/\r/g, '').replace(/^#{1,4}\s+.*$/gm, '\n$&\n').split(/\n{2,}/).map((block, i) => {
         const lines = block.split('\n').filter(l => l.trim());
         if (lines.length === 0) return null;
         const h = lines.length === 1 ? lines[0].match(/^#{1,4}\s+(.*)$/) : null;

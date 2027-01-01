@@ -59,12 +59,12 @@ function HomePage({ session }: { session: Session }) {
         : <div className="panel"><h2>Nothing studied yet</h2>
             <p style={{ marginTop: 8 }}>Pick a subject in Learn to start. Your progress will appear here once you complete a quiz.</p></div>}
       <Link to="/bonanza" className="panel bonanza-card" style={{ color: 'inherit', textDecoration: 'none' }}>
-        <div className="row"><div><strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>Studify Bonanza</strong>
+        <div className="row"><div><strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>StudyCraft Bonanza</strong>
           <p style={{ marginTop: 4 }}>{!bz ? 'Every Friday, a challenge for everyone' : bz.state === 'open' ? (bz.entry?.finished ? 'You played today. See the leaderboard' : 'Open now! 15 questions, play today') : `Next one opens in ${Math.floor(bz.seconds_to_open / 86400)}d ${Math.floor((bz.seconds_to_open % 86400) / 3600)}h`}</p></div><Trophy size={30} aria-hidden /></div></Link>
       <Link to="/flashcards" className="panel" style={{ color: 'inherit', textDecoration: 'none' }}><div className="row"><div><strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>Flashcards</strong><p style={{ marginTop: 4 }}>{fcDue === null ? 'Short cards, shown again before you forget' : fcDue > 0 ? `${fcDue} ${fcDue === 1 ? 'card is' : 'cards are'} due for review` : 'Build your deck and review a little each day'}</p></div><ChevronRight size={20} aria-hidden /></div></Link>
       <Link to="/calendar" className="panel" style={{ color: 'inherit', textDecoration: 'none' }}><div className="row"><div><strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>Study calendar</strong><p style={{ marginTop: 4 }}>{nextExam ? `${nextExam.title}: ${nextExam.days_left === 0 ? 'today' : nextExam.days_left === 1 ? 'tomorrow' : `in ${nextExam.days_left} days`}` : 'Schedule study sessions and add your exams'}</p></div><ChevronRight size={20} aria-hidden /></div></Link>
       <div className="grid2">
-        <Link to="/medme" className="panel" style={{ color: 'inherit', textDecoration: 'none' }}><strong style={{ fontFamily: 'var(--font-display)' }}>MedMe</strong><p className="muted" style={{ marginTop: 4 }}>Your learning partner</p></Link>
+        <Link to="/medme" className="panel" style={{ color: 'inherit', textDecoration: 'none' }}><strong style={{ fontFamily: 'var(--font-display)' }}>Studify</strong><p className="muted" style={{ marginTop: 4 }}>Your learning partner</p></Link>
         <Link to="/feed" className="panel" style={{ color: 'inherit', textDecoration: 'none' }}><strong style={{ fontFamily: 'var(--font-display)' }}>Health news</strong><p className="muted" style={{ marginTop: 4 }}>What is happening now</p></Link>
         <Link to="/connect" className="panel" style={{ color: 'inherit', textDecoration: 'none' }}><strong style={{ fontFamily: 'var(--font-display)' }}>Connect</strong><p className="muted" style={{ marginTop: 4 }}>Find classmates</p></Link>
         <Link to="/messages" className="panel" style={{ color: 'inherit', textDecoration: 'none' }}><strong style={{ fontFamily: 'var(--font-display)' }}>Messages</strong>{unread > 0 && <span className="badge-count" style={{ marginLeft: 8 }}>{unread}</span>}<p className="muted" style={{ marginTop: 4 }}>Chat with friends</p></Link>
@@ -123,14 +123,14 @@ export default function Shell({ session }: { session: Session }) {
         <Route path="/learn" element={<Learn />} />
         <Route path="/subject" element={<SubjectHub />} />
         <Route path="/extra" element={<ExtraCourses isGuest={session.user.is_anonymous ?? false} />} />
-        <Route path="/admin/extra" element={isAdmin ? <Suspense fallback={<p className="muted" aria-busy="true">Loading.</p>}><ManageExtraCourses /></Suspense> : <Soon title="Admin" body="This area is only for the Studify administrator." />} />
+        <Route path="/admin/extra" element={isAdmin ? <Suspense fallback={<p className="muted" aria-busy="true">Loading.</p>}><ManageExtraCourses /></Suspense> : <Soon title="Admin" body="This area is only for the StudyCraft administrator." />} />
         <Route path="/saved" element={<SavedTopics isGuest={session.user.is_anonymous ?? false} />} />
         <Route path="/race" element={<Race />} />
         <Route path="/bonanza" element={<Bonanza />} />
         <Route path="/flashcards" element={<Flashcards />} />
         <Route path="/calendar" element={<StudyCalendar isGuest={session.user.is_anonymous ?? false} />} />
-        <Route path="/admin" element={isAdmin ? <Suspense fallback={<p className="muted" aria-busy="true">Loading.</p>}><Admin /></Suspense> : <Soon title="Admin" body="This area is only for the Studify administrator." />} />
-        <Route path="/admin/programmes" element={isAdmin ? <Suspense fallback={<p className="muted" aria-busy="true">Loading.</p>}><ManageProgrammes /></Suspense> : <Soon title="Admin" body="This area is only for the Studify administrator." />} />
+        <Route path="/admin" element={isAdmin ? <Suspense fallback={<p className="muted" aria-busy="true">Loading.</p>}><Admin /></Suspense> : <Soon title="Admin" body="This area is only for the StudyCraft administrator." />} />
+        <Route path="/admin/programmes" element={isAdmin ? <Suspense fallback={<p className="muted" aria-busy="true">Loading.</p>}><ManageProgrammes /></Suspense> : <Soon title="Admin" body="This area is only for the StudyCraft administrator." />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/medme" element={<MedMe />} />
         <Route path="/feed" element={<Feed isGuest={session.user.is_anonymous ?? false} />} />

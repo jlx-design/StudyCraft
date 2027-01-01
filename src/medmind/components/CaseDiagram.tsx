@@ -1,4 +1,4 @@
-// Original schematic diagrams drawn for Studify. They are simplified teaching diagrams, not real images of patients.
+// Original schematic diagrams drawn for StudyCraft. They are simplified teaching diagrams, not real images of patients.
 const AMBER = '#F7C948';
 type Kind = 'root' | 'trunk' | 'div' | 'cord' | 'branch';
 const N: Record<string, { x: number; y: number; label: string; kind: Kind }> = {

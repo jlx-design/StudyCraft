@@ -234,3 +234,7 @@ p{margin:0;color:var(--white-72)} .lede{font-size:17px;line-height:1.55;max-widt
 .fc-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .fc-big{font:800 34px var(--font-display);line-height:1.1}
 @media (prefers-reduced-motion:reduce){.fc-card{transition:none}}
+
+/* Let date and time boxes shrink inside two-column rows on phones. */
+.grid2 > * { min-width: 0; }
+.grid2 input, .grid2 select { width: 100%; min-width: 0; }

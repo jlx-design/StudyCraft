@@ -17,7 +17,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
           <circle className="ring" cx="130" cy="130" r="122" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="2" strokeLinecap="round" strokeDasharray="150 620" />
           <circle className="ring r2" cx="130" cy="130" r="100" fill="none" stroke="rgba(152,178,250,.55)" strokeWidth="2" strokeLinecap="round" strokeDasharray="90 540" /></svg>
           <Logo size={104} /></div>
-        <h1>Studify</h1>
+        <h1>StudyCraft</h1>
         <h2 style={{ color: 'var(--amber-400)' }}>Learn. Master. Compete.</h2>
         <p className="lede">Your knowledge is your greatest asset. Build it, test it, and master it.</p>
       </div>
@@ -27,7 +27,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
   return (
     <main className="stage">
       <div className="row" style={{ marginBottom: 'var(--space-5)' }}>
-        <strong style={{ fontFamily: 'var(--font-display)' }}>Studify</strong>
+        <strong style={{ fontFamily: 'var(--font-display)' }}>StudyCraft</strong>
         <button className="btn btn--ghost" style={{ minHeight: 44 }} onClick={onDone}>Skip</button>
       </div>
       <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={i + 1} aria-label="Introduction progress">

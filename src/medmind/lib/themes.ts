@@ -5,7 +5,7 @@ export const THEMES: ThemeInfo[] = [
   { id: 'system', name: 'System', note: 'Follows your device: Light or Dark.', level: 1, mode: 'dark', preview: 'linear-gradient(90deg,#E8EEFF 50%,#0B1048 50%)' },
   { id: 'dark', name: 'Dark', note: 'Deep midnight for night study.', level: 1, mode: 'dark', preview: 'linear-gradient(180deg,#0B1048,#05063F)' },
   { id: 'light', name: 'Light', note: 'Soft white-blue for daylight.', level: 1, mode: 'light', preview: '#F4F6FF' },
-  { id: 'cobalt', name: 'Cobalt', note: 'The Studify classic look.', level: 1, mode: 'dark', preview: 'linear-gradient(165deg,#2F55F5,#0A0F6B)' },
+  { id: 'cobalt', name: 'Cobalt', note: 'The StudyCraft classic look.', level: 1, mode: 'dark', preview: 'linear-gradient(165deg,#2F55F5,#0A0F6B)' },
   { id: 'lagoon', name: 'Lagoon', note: 'Calm, deep teal.', level: 2, mode: 'dark', preview: 'linear-gradient(180deg,#0B4A52,#041E26)' },
   { id: 'dusk', name: 'Dusk', note: 'Rich violet evening.', level: 3, mode: 'dark', preview: 'linear-gradient(180deg,#34206E,#130B36)' },
   { id: 'forest', name: 'Forest', note: 'Deep woodland green.', level: 4, mode: 'dark', preview: 'linear-gradient(180deg,#0E3B2C,#04170F)' },
