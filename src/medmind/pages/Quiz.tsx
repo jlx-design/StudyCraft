@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { presentOptions, type DisplayOption } from '../lib/quiz';
+import TopicPicker from '../components/TopicPicker';
 import { playCorrect, playDone, playTap, playWrong, unlockAudio } from '../lib/sound';
 
 interface Question { id: string; stem: string; unreviewed: boolean; options: DisplayOption[] }
@@ -97,11 +98,7 @@ export default function Quiz() {
           {[5, 10, 20, 30, 50].map(n => <button key={n} role="radio" aria-checked={count === n} onClick={() => setCount(n)}>{n}</button>)}</div></section>
       {topics.length > 0 && (
         <section className="stack" style={{ gap: 12 }}><h2>Topics</h2>
-          <p className="muted">Pick one or more topics for focused revision, for example right after a lesson. Leave them unselected to be quizzed on everything.</p>
-          <div className="range-row" role="group" aria-label="Topics">
-            <button className={sel.length === 0 ? 'btn btn--amber' : 'btn'} style={{ minHeight: 40, padding: '0 14px', fontSize: 14 }} aria-pressed={sel.length === 0} onClick={() => setSel([])}>All topics ({available ?? 0})</button>
-            {topics.map(t => <button key={t.id} className={sel.includes(t.id) ? 'btn btn--amber' : 'btn'} style={{ minHeight: 40, padding: '0 14px', fontSize: 14 }} aria-pressed={sel.includes(t.id)}
-              onClick={() => setSel(s => (s.includes(t.id) ? s.filter(x => x !== t.id) : [...s, t.id]))}>{t.name} ({t.count})</button>)}</div></section>)}
+          <TopicPicker topics={topics} sel={sel} onChange={setSel} /></section>)}
       <section className="stack" style={{ gap: 12 }}><h2>Feedback</h2>
         <div className="seg" role="radiogroup" aria-label="Feedback mode">
           <button role="radio" aria-checked={mode === 'immediate'} onClick={() => setMode('immediate')}>After each answer</button>

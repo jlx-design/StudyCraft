@@ -267,3 +267,9 @@ p{margin:0;color:var(--white-72)} .lede{font-size:17px;line-height:1.55;max-widt
 .lvl{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#05063F}.lvl-beginner{background:#6FE3AE}.lvl-intermediate{background:#F7C948}.lvl-advanced{background:#FF9B8A}
 /* Style sheet options in Studify */
 .sheet .opt{min-height:52px}
+/* Topic picker */
+.pickrow{width:100%;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:16px 18px}.pickrow strong{font-family:var(--font-display);font-size:17px;overflow-wrap:anywhere}
+.tickrow{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:8px 4px;border:0;background:none;color:inherit;font:500 16px var(--font-body);text-align:left;cursor:pointer}
+.tickrow .tick{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--white-72);flex:none}
+.tickrow[aria-checked=true] .tick{background:var(--amber-400);border-color:var(--amber-400);color:var(--ink-950)}
+.sheet .btn--amber{flex:none;background:var(--amber-400);color:var(--ink-950)}

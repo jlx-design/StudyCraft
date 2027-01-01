@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BookOpen, Check, ChevronDown, Copy, Info, Layers, RotateCcw, Send } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import Markdown from '../components/Markdown';
+import Sheet from '../components/Sheet';
 import MedMeLite from './MedMeLite';
 
 interface Msg { role: 'user' | 'assistant'; content: string; used?: { subject: string; topic: string }[] }
@@ -24,17 +25,9 @@ const matched = (used: Msg['used'], question: string, ctx: Ctx | null) => {
 };
 
 function StyleSheet({ mode, onPick, onClose }: { mode: string; onPick: (m: string) => void; onClose: () => void }) {
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const back = document.activeElement as HTMLElement | null; box.current?.querySelector<HTMLElement>('[aria-checked=true]')?.focus();
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', k); return () => { window.removeEventListener('keydown', k); back?.focus(); };
-  }, [onClose]);
   return (
-    <div className="backdrop" onClick={onClose}><div ref={box} className="sheet" role="dialog" aria-modal="true" aria-label="How should Studify explain?" onClick={e => e.stopPropagation()}>
-      <div className="row"><h2 style={{ fontSize: 20 }}>How should Studify explain?</h2><button className="btn btn--ghost" style={{ minHeight: 44, color: 'inherit' }} onClick={onClose}>Close</button></div>
-      <div className="sheet-body stack" style={{ gap: 8 }} role="radiogroup" aria-label="Style">{MODES.map(([k, l]) => (
-        <button key={k} className="opt" role="radio" aria-checked={mode === k} onClick={() => onPick(k)}>{l}{mode === k && <Check size={18} aria-hidden style={{ marginLeft: 'auto' }} />}</button>))}</div></div></div>);
+    <Sheet title="How should Studify explain?" onClose={onClose}><div className="stack" style={{ gap: 8 }} role="radiogroup" aria-label="Style">{MODES.map(([k, l]) => (
+      <button key={k} className="opt" role="radio" aria-checked={mode === k} onClick={() => onPick(k)}>{l}{mode === k && <Check size={18} aria-hidden style={{ marginLeft: 'auto' }} />}</button>))}</div></Sheet>);
 }
 
 function LessonPicker({ onStart, disabled }: { onStart: (c: Ctx) => void; disabled: boolean }) {
@@ -59,7 +52,7 @@ function Chat({ firstLeft, uid }: { firstLeft: number | null; uid: string }) {
   const [save, setSave] = useState<{ i: number; front: string; back: string; note: string | null; busy: boolean } | null>(null);
   const [error, setError] = useState<string | null>(null); const [left, setLeft] = useState<number | null>(firstLeft); const [copied, setCopied] = useState<number | null>(null); const end = useRef<HTMLDivElement>(null); const box = useRef<HTMLTextAreaElement>(null);
   const [sp, setSp] = useSearchParams(); const ask = sp.get('t') ? { subject: sp.get('s') ?? '', topic: sp.get('t')!.slice(0, 80) } : null;
-  const [styleOpen, setStyleOpen] = useState(false); const [info, setInfo] = useState(false); const closeStyle = useCallback(() => setStyleOpen(false), []);
+  const [styleOpen, setStyleOpen] = useState(false); const [info, setInfo] = useState(false);
   useEffect(() => { if (msgs.length > 0 || busy) end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, busy]);
   useEffect(() => { try { localStorage.setItem(key, JSON.stringify({ msgs: msgs.slice(-30), ctx })); } catch { /* storage may be unavailable */ } }, [msgs, ctx, key]);
 
@@ -97,7 +90,7 @@ function Chat({ firstLeft, uid }: { firstLeft: number | null; uid: string }) {
         <div className="row" style={{ justifyContent: 'flex-start', gap: 8 }}><button className="btn btn--amber" style={{ minHeight: 44, padding: '0 18px' }} disabled={busy || left === 0} onClick={() => { const c = ask; setSp({}, { replace: true }); lesson(c); }}>Start lesson</button><button className="btn btn--ghost" style={{ minHeight: 44 }} onClick={() => setSp({}, { replace: true })}>Not now</button></div></div>}
       {ctx && <p className="muted" style={{ fontSize: 13 }}>Studying: <strong>{ctx.subject} · {ctx.topic}</strong></p>}
       {mode !== 'lesson' && <button className="pill" style={{ alignSelf: 'flex-start' }} aria-haspopup="dialog" onClick={() => setStyleOpen(true)}>Style: {MODES.find(m => m[0] === mode)?.[1] ?? 'Just answer'}<ChevronDown size={16} aria-hidden /></button>}
-      {styleOpen && <StyleSheet mode={mode} onClose={closeStyle} onPick={k => { setStyleOpen(false); if (k === 'explainback') explainBack(); else setMode(k); }} />}
+      {styleOpen && <StyleSheet mode={mode} onClose={() => setStyleOpen(false)} onPick={k => { setStyleOpen(false); if (k === 'explainback') explainBack(); else setMode(k); }} />}
       {msgs.length === 0 && !ask && <><LessonPicker onStart={lesson} disabled={busy || left === 0} />
         <div className="stack" style={{ gap: 8 }}><p className="muted">Ask in your own words below, or try one of these.</p>{STARTERS.map(s => <button key={s} className="opt" onClick={() => send(s)}>{s}</button>)}</div></>}
       <div className="stack" style={{ gap: 8 }} aria-live="polite">{msgs.map((m, i) => (
