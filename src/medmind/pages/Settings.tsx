@@ -65,7 +65,7 @@ export default function Settings({ pref, onTheme, isAdmin = false, isGuest = fal
       </section>
       <section className="stack" style={{ gap: 8 }}>
         <h2>Meet the developer</h2>
-        <p>StudyCraft is built and maintained by Joshua Likem Nyoape. Joshua made it to give students one place to learn, practise and compete, with progress tracking that only ever shows real results.</p>
+        <p>StudyCraft is built and maintained by Joshua Likem Nyoape, founder of JLn Organization, which provides digital solutions. Joshua made it to give students one place to learn, practise and compete, with progress tracking that only ever shows real results.</p>
         <p className="muted">Developed by Joshua Likem Nyoape.</p>
         <p className="muted">© 2026–2027 Joshua Likem Nyoape. All rights reserved.</p>
       </section>

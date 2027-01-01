@@ -4,7 +4,7 @@ export const UPDATED = '1 January 2027';
 export const PRIVACY = `Last updated: ${UPDATED}
 
 ## Who we are
-StudyCraft is a learning app for students in medicine, dentistry, nursing, midwifery, pharmacy, physiotherapy, medical laboratory science, computer science, engineering and more, developed by Joshua Likem Nyoape ("we", "us"). You can contact us at ${CONTACT_EMAIL}.
+StudyCraft is a learning app for students in medicine, dentistry, nursing, midwifery, pharmacy, physiotherapy, medical laboratory science, computer science, engineering and more, developed by Joshua Likem Nyoape, founder of JLn Organization ("we", "us"). You can contact us at ${CONTACT_EMAIL}.
 
 ## What we collect
 - **Account details:** your email address and password if you create an account (your password is handled by our sign-in service and stored in scrambled form, so we never see it). If you use guest mode we create an anonymous ID instead. If you sign in with Google, Google tells us your email and name.
