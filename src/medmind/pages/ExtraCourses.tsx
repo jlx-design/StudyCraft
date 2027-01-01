@@ -23,7 +23,7 @@ function Card({ c, isGuest, onChanged }: { c: Extra; isGuest: boolean; onChanged
       <p>{c.description}</p>
       <p className="muted" style={{ fontSize: 13 }}><strong style={{ color: 'inherit' }}>{CERT[c.certificate]}</strong>{c.duration ? ` · ${c.duration}` : ''}{c.verified_on ? ` · checked ${new Date(c.verified_on).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</p>
       <a href={c.url} target="_blank" rel="noopener noreferrer" className="btn btn--amber" style={{ textDecoration: 'none', display: 'inline-flex', gap: 8, alignItems: 'center', justifyContent: 'center' }}>Open course <ExternalLink size={16} aria-hidden /></a>
-      {isGuest ? <p className="muted" style={{ fontSize: 13 }}><Link to="/settings" style={{ color: 'var(--amber-400)' }}>Create an account</Link> to track your progress.</p> : (
+      {isGuest ? <p className="muted" style={{ fontSize: 13 }}><Link to="/settings" style={{ color: 'var(--gold, var(--amber-400))' }}>Create an account</Link> to track your progress.</p> : (
         <div className="stack" style={{ gap: 8 }}>
           <div className="seg" role="radiogroup" aria-label={`Progress in ${c.title}`}>
             <button role="radio" aria-checked={!c.status} disabled={busy} onClick={() => set(null)}>Not started</button>

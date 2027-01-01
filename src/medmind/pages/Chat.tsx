@@ -99,7 +99,7 @@ export default function Chat() {
         <Link to="/messages" className="iconbtn" aria-label="Back to chats"><ChevronLeft size={26} aria-hidden /></Link>
         <Link to={`/u?id=${withId}`} className="tg-who" aria-label={`${who?.name ?? 'Profile'}, view profile`}>
           <Avatar name={who?.name ?? '?'} src={avatarSrc(who?.avatar ?? null)} size={42} />
-          <span style={{ minWidth: 0 }}><strong className="tg-name">{who?.name ?? 'Chat'}</strong><span className="tg-sub" style={typing ? { color: 'var(--amber-400)' } : undefined} aria-live="polite">{typing ? 'typing…' : who?.username ? `@${who.username}` : 'StudyCraft student'}</span></span></Link>
+          <span style={{ minWidth: 0 }}><strong className="tg-name">{who?.name ?? 'Chat'}</strong><span className="tg-sub" style={typing ? { color: 'var(--gold, var(--amber-400))' } : undefined} aria-live="polite">{typing ? 'typing…' : who?.username ? `@${who.username}` : 'StudyCraft student'}</span></span></Link>
         <button className="iconbtn" aria-label="More options" onClick={() => setTop(true)}><MoreVertical size={22} aria-hidden /></button>
       </header>
 

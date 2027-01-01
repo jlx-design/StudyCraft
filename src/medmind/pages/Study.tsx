@@ -54,7 +54,7 @@ export default function Study() {
       <Link to={`/quiz?s=${subjectId}`} className="btn btn--amber" style={{ textDecoration: 'none', display: 'grid', placeItems: 'center' }}>Practice quiz</Link>
       {(slides.length > 0 || slidesNote) && (
         <section className="stack" style={{ gap: 8 }}><h2>Lecture slides</h2>
-          {slidesNote && <p className="muted">{slidesNote}{slidesNote.includes('Create an account') && <> <Link to="/settings" style={{ color: 'var(--amber-400)' }}>Create an account</Link></>}</p>}
+          {slidesNote && <p className="muted">{slidesNote}{slidesNote.includes('Create an account') && <> <Link to="/settings" style={{ color: 'var(--gold, var(--amber-400))' }}>Create an account</Link></>}</p>}
           <div className="list">{slides.map(s => (
             <div key={s.id} className="row" style={{ padding: '12px 0' }}>
               <div style={{ minWidth: 0 }}><strong style={{ overflowWrap: 'anywhere' }}>{s.title}</strong>
@@ -66,8 +66,8 @@ export default function Study() {
       {topics && topics.map(t => (
         <section key={t.id} id={`topic-${t.id}`}><div className="row"><h2>{t.name}</h2><span className="row" style={{ gap: 14, flex: 'none' }}><button className="linklike" style={{ whiteSpace: 'nowrap' }} onClick={() => void makeCards(t.id)}>Make flashcards</button><Link to={`/quiz?s=${subjectId}&t=${t.id}`} className="linklike" style={{ whiteSpace: 'nowrap' }}>Quiz this topic</Link></span></div>
           <p style={{ marginTop: 4 }}><button className="linklike" aria-pressed={saved.has(t.id)} onClick={() => void toggleSave(t.id)}>{saved.has(t.id) ? 'Saved. Tap to remove' : 'Save topic'}</button></p>
-          {saveNote && <p className="muted" role="status">{saveNote} <Link to="/settings" style={{ color: 'var(--amber-400)' }}>Settings</Link></p>}
-          {fcNote[t.id] && <p className="muted" role="status" style={{ marginTop: 4 }}>{fcNote[t.id]} <Link to="/flashcards" style={{ color: 'var(--amber-400)' }}>Open flashcards</Link></p>}
+          {saveNote && <p className="muted" role="status">{saveNote} <Link to="/settings" style={{ color: 'var(--gold, var(--amber-400))' }}>Settings</Link></p>}
+          {fcNote[t.id] && <p className="muted" role="status" style={{ marginTop: 4 }}>{fcNote[t.id]} <Link to="/flashcards" style={{ color: 'var(--gold, var(--amber-400))' }}>Open flashcards</Link></p>}
           <div className="list" style={{ marginTop: 8 }}>{t.learning_materials.map(m => (
             <div key={m.id}>
               <button style={{ width: '100%', padding: '14px 0' }} aria-expanded={open === m.id} onClick={() => setOpen(open === m.id ? null : m.id)}>

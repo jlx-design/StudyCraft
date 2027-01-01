@@ -54,7 +54,7 @@ export default function Admin() {
       <h2>AI usage</h2>
       <div className="grid2"><Stat label="Requests today" value={fmt(o.ai_requests_today)} /><Stat label="Requests in 7 days" value={fmt(o.ai_requests_7d)} />
         <Stat label="Tokens in, 7 days" value={fmt(o.ai_tokens_in_7d)} /><Stat label="Tokens out, 7 days" value={fmt(o.ai_tokens_out_7d)} /></div>
-      <MiniChart title="AI requests, last 30 days" labels={labels} series={[{ name: 'Requests', color: 'var(--amber-400)', values: days.map(d => d.ai_requests) }]} />
+      <MiniChart title="AI requests, last 30 days" labels={labels} series={[{ name: 'Requests', color: 'var(--gold, var(--amber-400))', values: days.map(d => d.ai_requests) }]} />
     </div>);
 }
 

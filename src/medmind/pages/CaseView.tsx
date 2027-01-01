@@ -87,7 +87,7 @@ export default function CaseView() {
   const head = (
     <div className="stack" style={{ gap: 8 }}>
       <div className="row"><Link to="/cases" className="muted" style={{ color: 'inherit' }}>Back to Cases</Link>
-        <button className="iconbtn" aria-pressed={marked} aria-label={marked ? 'Remove from saved' : 'Save for later'} onClick={bookmark} style={marked ? { color: 'var(--amber-400)' } : undefined}><Bookmark size={24} fill={marked ? 'currentColor' : 'none'} aria-hidden /></button></div>
+        <button className="iconbtn" aria-pressed={marked} aria-label={marked ? 'Remove from saved' : 'Save for later'} onClick={bookmark} style={marked ? { color: 'var(--gold, var(--amber-400))' } : undefined}><Bookmark size={24} fill={marked ? 'currentColor' : 'none'} aria-hidden /></button></div>
       <h1>{data.title}</h1>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}><span className="chip">{data.category}</span><span className="chip">{cap(data.difficulty)}</span>{data.body_region && <span className="chip">{data.body_region}</span>}
         <span className="chip">{data.estimated_minutes} min</span><span className="chip">{data.questions.length} questions</span>{data.images.length > 0 && <span className="chip">Images</span>}{data.review_status !== 'reviewed' && <span className="chip">Unreviewed draft</span>}</div>
@@ -136,7 +136,7 @@ export default function CaseView() {
       {r?.management?.red_flags && <div className="panel warn stack" style={{ gap: 8 }}><h2 style={{ fontSize: 18 }}>Red flags needing urgent referral</h2><Bullets items={r.management.red_flags} /></div>}
       <Acc title="Key learning points" open><Bullets items={result.learning_points} /></Acc>
       {r?.references && <Acc title="References and further reading"><div className="stack" style={{ gap: 12 }}>{r.references.map(x => (
-        <div key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--amber-400)', overflowWrap: 'anywhere' }}>{x.title}</a>
+        <div key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold, var(--amber-400))', overflowWrap: 'anywhere' }}>{x.title}</a>
           <div className="muted" style={{ fontSize: 13 }}>{[x.author, x.source].filter(Boolean).join(' · ')}</div>{x.note && <div style={{ fontSize: 13 }}>{x.note}</div>}</div>))}</div></Acc>}
       <p className="muted" style={{ fontSize: 13 }}>This is educational information from a simulated case, not clinical advice. Guidelines differ between organisations and countries, so follow your local protocols and your supervisors.</p>
       {error && <div className="error" role="alert">{error}</div>}

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, CalendarDays, ChevronDown, ChevronRight, GraduationCap, Layers, Search, X } from 'lucide-react';
+import { BookOpenCheck, Bookmark, CalendarDays, ChevronDown, ChevronRight, GraduationCap, Layers, Library, Search, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useProgramme } from '../lib/programme';
+import { CardIcon } from '../components/CardLink';
 import { ACCENT, Bar, ago, pctOf, useContinue, useSubjectProgress, type Subject, type SubjectProgress } from '../lib/learn';
 
 interface Found { subjects: { id: string; name: string }[]; topics: { id: string; name: string; subject_id: string; subject: string }[] }
@@ -12,10 +13,10 @@ export function ContinueCard() {
   if (!c) return null;
   return (
     <Link to={`/subject?s=${c.id}`} className="panel" style={{ color: 'inherit', textDecoration: 'none' }}>
-      <div className="row"><h2 style={{ fontSize: 18 }}>Continue learning</h2><span className="muted" style={{ fontSize: 13 }}>Last studied {ago(c.last_at)}</span></div>
+      <div className="row"><span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}><CardIcon icon={BookOpenCheck} size={26} /><h2 style={{ fontSize: 18 }}>Continue learning</h2></span></div>
       <div className="row" style={{ marginTop: 10, gap: 12 }}>
         <div style={{ flex: 1, minWidth: 0 }}><strong style={{ fontFamily: 'var(--font-display)', fontSize: 20 }}>{c.name}</strong>
-          <div style={{ marginTop: 8 }}><Bar value={c.pct} /></div><p className="muted" style={{ marginTop: 6, fontSize: 13 }}>{c.pct}% complete</p></div>
+          <div style={{ marginTop: 8 }}><Bar value={c.pct} /></div><p className="muted" style={{ marginTop: 6, fontSize: 13 }}>{c.pct}% complete · last studied {ago(c.last_at)}</p></div>
         <ChevronRight size={20} aria-hidden style={{ opacity: .6 }} /></div>
     </Link>);
 }
@@ -65,8 +66,8 @@ export default function Learn() {
   return (
     <div className="stack" style={{ gap: 'var(--space-5)' }}>
       <div style={{ background: 'linear-gradient(165deg,#2F55F5,#0A0F6B)', borderRadius: 22, padding: 18, color: '#fff' }}>
-        <h1 style={{ color: '#fff' }}>My Learning</h1>
-        <p style={{ opacity: .85, marginTop: 2 }}>{programmeName ? <>{programmeName} · <Link to="/settings" style={{ color: 'inherit' }}>change</Link></> : 'All subjects'}</p>
+        <div className="cardrow"><Library size={30} strokeWidth={1.8} color="#F7C948" aria-hidden /><h1 style={{ color: '#fff' }}>My Learning</h1></div>
+        <p style={{ color: '#fff', opacity: .88, marginTop: 4 }}>{programmeName ? <>{programmeName} · <Link to="/settings" style={{ color: 'inherit' }}>change</Link></> : 'All subjects'}</p>
         <div style={{ position: 'relative', marginTop: 14 }}>
           <Search size={18} aria-hidden style={{ position: 'absolute', left: 14, top: 15, opacity: .8 }} />
           <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search subjects and topics" aria-label="Search subjects and topics"
@@ -88,10 +89,10 @@ export default function Learn() {
         </section>
       ) : (<>
         <div className="row" style={{ justifyContent: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
-          <Link to="/flashcards" className="btn btn--ghost" style={chip}><Layers size={16} aria-hidden />Flashcards</Link>
-          <Link to="/calendar" className="btn btn--ghost" style={chip}><CalendarDays size={16} aria-hidden />Study calendar</Link>
-          <Link to="/saved" className="btn btn--ghost" style={chip}><Bookmark size={16} aria-hidden />Saved</Link>
-          <Link to="/extra" className="btn btn--ghost" style={chip}><GraduationCap size={16} aria-hidden />Extra courses</Link>
+          <Link to="/flashcards" className="btn btn--ghost" style={chip}><Layers size={18} className="cardico" aria-hidden />Flashcards</Link>
+          <Link to="/calendar" className="btn btn--ghost" style={chip}><CalendarDays size={18} className="cardico" aria-hidden />Study calendar</Link>
+          <Link to="/saved" className="btn btn--ghost" style={chip}><Bookmark size={18} className="cardico" aria-hidden />Saved</Link>
+          <Link to="/extra" className="btn btn--ghost" style={chip}><GraduationCap size={18} className="cardico" aria-hidden />Extra courses</Link>
         </div>
         <ContinueCard />
         {error && <div className="empty"><div className="error" role="alert">{error}</div></div>}

@@ -190,7 +190,7 @@ export default function Flashcards() {
       {!study && !browse && stats && (<>
         <div className="panel stack" style={{ gap: 14 }}>
           <div className="grid2" style={{ gridTemplateColumns: 'repeat(3, 1fr)', textAlign: 'center' }}>
-            <div><div className="fc-big" style={{ color: 'var(--amber-400)' }}>{stats.due}</div><p className="muted">Due now</p></div>
+            <div><div className="fc-big" style={{ color: 'var(--gold, var(--amber-400))' }}>{stats.due}</div><p className="muted">Due now</p></div>
             <div><div className="fc-big">{stats.total}</div><p className="muted">In deck</p></div>
             <div><div className="fc-big">{stats.mastered}</div><p className="muted">Mastered</p></div></div>
           {stats.total > 0 && <div className="meter" role="img" aria-label={`${stats.mastered} of ${stats.total} cards mastered`}><i style={{ width: `${(stats.mastered / stats.total) * 100}%` }} /></div>}

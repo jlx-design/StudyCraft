@@ -32,7 +32,7 @@ export default function Auth() {
             <input id="p" type="password" value={password} onChange={e => setPassword(e.target.value)} minLength={8}
               autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} required /></div>}
           {error && <div className="error" role="alert">{error}</div>}
-          {notice && <p role="status" style={{ color: 'var(--amber-400)' }}>{notice}</p>}
+          {notice && <p role="status" style={{ color: 'var(--gold, var(--amber-400))' }}>{notice}</p>}
           <button className="btn btn--amber" disabled={busy || !email || (mode !== 'reset' && password.length < 8)}>
             {busy ? 'Working' : mode === 'signup' ? 'Create account' : mode === 'signin' ? 'Sign in' : 'Send reset link'}</button>
         </form>
@@ -44,6 +44,6 @@ export default function Auth() {
       </div>
       <button className="btn" disabled={busy} onClick={() => run(signInGuest)}>Continue as guest</button>
       <p className="muted" style={{ marginTop: 'var(--space-3)' }}>Guest progress stays on this account until you sign out. Create an account later to keep it.</p>
-      <p className="muted" style={{ marginTop: 8 }}>By continuing you agree to the <Link to="/terms" style={{ color: 'var(--amber-400)' }}>Terms of Use</Link> and the <Link to="/privacy" style={{ color: 'var(--amber-400)' }}>Privacy Policy</Link>.</p>
+      <p className="muted" style={{ marginTop: 8 }}>By continuing you agree to the <Link to="/terms" style={{ color: 'var(--gold, var(--amber-400))' }}>Terms of Use</Link> and the <Link to="/privacy" style={{ color: 'var(--gold, var(--amber-400))' }}>Privacy Policy</Link>.</p>
     </main>);
 }

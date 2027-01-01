@@ -18,7 +18,7 @@ export default function SavedTopics({ isGuest }: { isGuest: boolean }) {
     <div className="stack" style={{ gap: 'var(--space-4)' }}>
       <Link to={sid ? `/subject?s=${sid}` : '/learn'} className="muted" style={{ color: 'inherit' }}>Back</Link>
       <h1>Saved topics</h1>
-      {isGuest && <p className="muted">Guest accounts cannot save topics. <Link to="/settings" style={{ color: 'var(--amber-400)' }}>Create an account</Link> to keep a list.</p>}
+      {isGuest && <p className="muted">Guest accounts cannot save topics. <Link to="/settings" style={{ color: 'var(--gold, var(--amber-400))' }}>Create an account</Link> to keep a list.</p>}
       {error && <div className="error" role="alert">{error}</div>}
       {rows === null && <p className="muted" aria-busy="true">Loading.</p>}
       {rows && rows.length === 0 && !isGuest && <div className="panel"><h2>Nothing saved yet</h2><p style={{ marginTop: 8 }}>Open a subject’s study notes and tap “Save topic” to keep it here.</p></div>}

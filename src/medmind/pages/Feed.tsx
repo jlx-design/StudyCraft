@@ -48,7 +48,7 @@ function Comments({ post, isGuest, onClose, onCount }: { post: Post; isGuest: bo
         </div>
         {error && <p role="status" className="muted">{error}</p>}
         {isGuest
-          ? <p className="muted">Guests can like posts. <Link to="/settings" style={{ color: 'var(--amber-400)' }}>Create an account</Link> to comment.</p>
+          ? <p className="muted">Guests can like posts. <Link to="/settings" style={{ color: 'var(--gold, var(--amber-400))' }}>Create an account</Link> to comment.</p>
           : <form className="row" onSubmit={submit} style={{ alignItems: 'stretch' }}>
               <div className="field" style={{ flex: 1 }}><label htmlFor="cm" className="sr">Add a comment</label>
                 <input id="cm" value={text} onChange={e => setText(e.target.value)} placeholder="Add a comment" maxLength={500} autoComplete="off" /></div>
@@ -59,7 +59,7 @@ function Comments({ post, isGuest, onClose, onCount }: { post: Post; isGuest: bo
 
 function Composer({ isGuest, onPosted }: { isGuest: boolean; onPosted: () => void }) {
   const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null);
-  if (isGuest) return <div className="panel"><strong>Share with other students</strong><p style={{ marginTop: 6 }}>Guests can read and like posts. <Link to="/settings" style={{ color: 'var(--amber-400)' }}>Create an account</Link> to post.</p></div>;
+  if (isGuest) return <div className="panel"><strong>Share with other students</strong><p style={{ marginTop: 6 }}>Guests can read and like posts. <Link to="/settings" style={{ color: 'var(--gold, var(--amber-400))' }}>Create an account</Link> to post.</p></div>;
   const submit = async (e: FormEvent) => {
     e.preventDefault(); if (!text.trim()) return; setBusy(true); setError(null);
     const { error: err } = await supabase!.rpc('create_feed_post', { p_body: text });

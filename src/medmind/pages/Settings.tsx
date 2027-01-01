@@ -61,20 +61,20 @@ export default function Settings({ pref, onTheme, isAdmin = false, isGuest = fal
       </section>
       <section className="stack" style={{ gap: 8 }}>
         <h2>About StudyCraft</h2>
-        <p>StudyCraft is an educational technology platform designed to make medical and allied-health learning more interactive, challenging, and engaging. By combining structured learning, intelligent quizzes, clinical reasoning, and competitive challenges, StudyCraft helps students strengthen their knowledge and track their progress.</p>
+        <p>StudyCraft is a learning app for students in medicine, dentistry, nursing, midwifery, pharmacy, physiotherapy, medical laboratory science, computer science, engineering and more. It is designed to make learning more interactive, challenging, and engaging. By combining structured learning, intelligent quizzes, clinical reasoning, and competitive challenges, StudyCraft helps students strengthen their knowledge and track their progress.</p>
       </section>
       <section className="stack" style={{ gap: 8 }}>
         <h2>Meet the developer</h2>
-        <p>StudyCraft is built and maintained by Joshua Likem Nyoape. Joshua made it to give medical and allied-health students one place to learn, practise and compete, with progress tracking that only ever shows real results.</p>
+        <p>StudyCraft is built and maintained by Joshua Likem Nyoape. Joshua made it to give students one place to learn, practise and compete, with progress tracking that only ever shows real results.</p>
         <p className="muted">Developed by Joshua Likem Nyoape.</p>
-        <p className="muted">© 2026 Joshua Likem Nyoape. All rights reserved.</p>
+        <p className="muted">© 2026–2027 Joshua Likem Nyoape. All rights reserved.</p>
       </section>
       <section className="stack" style={{ gap: 8 }}>
         <h2>Privacy and terms</h2>
         <p className="muted">StudyCraft records simple usage counts, such as when the app is opened and which quizzes are completed. Read how your data is used and the rules for using StudyCraft.</p>
         <div className="row" style={{ justifyContent: 'flex-start', gap: 20 }}>
-          <Link to="/privacy" style={{ color: 'var(--amber-400)' }}>Privacy Policy</Link>
-          <Link to="/terms" style={{ color: 'var(--amber-400)' }}>Terms of Use</Link>
+          <Link to="/privacy" style={{ color: 'var(--gold, var(--amber-400))' }}>Privacy Policy</Link>
+          <Link to="/terms" style={{ color: 'var(--gold, var(--amber-400))' }}>Terms of Use</Link>
         </div>
       </section>
       {isAdmin && <Link to="/admin" className="btn" style={{ alignSelf: 'flex-start', textDecoration: 'none', display: 'grid', placeItems: 'center' }}>Open admin panel</Link>}

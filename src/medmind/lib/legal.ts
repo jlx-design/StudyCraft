@@ -1,10 +1,10 @@
 export const CONTACT_EMAIL = 'jnyoape@gmail.com';
-export const UPDATED = '2 December 2026';
+export const UPDATED = '1 January 2027';
 
 export const PRIVACY = `Last updated: ${UPDATED}
 
 ## Who we are
-StudyCraft is a learning app for medical and allied-health students, developed by Joshua Likem Nyoape ("we", "us"). You can contact us at ${CONTACT_EMAIL}.
+StudyCraft is a learning app for students in medicine, dentistry, nursing, midwifery, pharmacy, physiotherapy, medical laboratory science, computer science, engineering and more, developed by Joshua Likem Nyoape ("we", "us"). You can contact us at ${CONTACT_EMAIL}.
 
 ## What we collect
 - **Account details:** your email address and password if you create an account (your password is handled by our sign-in service and stored in scrambled form, so we never see it). If you use guest mode we create an anonymous ID instead. If you sign in with Google, Google tells us your email and name.
@@ -51,7 +51,7 @@ We may update this policy. The date at the top shows when it last changed.`;
 
 export const TERMS = `Effective date: 20 November 2026 · Last updated: ${UPDATED}
 
-These Terms of Use govern your use of StudyCraft, a learning app for students, operated by Joshua Likem Nyoape. By creating an account, continuing as a guest or otherwise using StudyCraft, you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the app.
+These Terms of Use govern your use of StudyCraft, a learning app for students in medicine, dentistry, nursing, midwifery, pharmacy, physiotherapy, medical laboratory science, computer science, engineering and more, operated by Joshua Likem Nyoape. By creating an account, continuing as a guest or otherwise using StudyCraft, you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the app.
 
 ## 1. About StudyCraft
 

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { BookOpen, Copy, Layers, RotateCcw, Send } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { BookOpen, Check, ChevronDown, Copy, Info, Layers, RotateCcw, Send } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import Markdown from '../components/Markdown';
 import MedMeLite from './MedMeLite';
@@ -16,20 +17,39 @@ const QUICK: [string, string, string][] = [
 ];
 const STARTERS = ['I do not understand the brachial plexus. Can you explain it simply?', 'Why does the heart have two separate circulations?', 'What is the difference between sensitivity and specificity?', 'Help me understand how the kidney makes urine'];
 
+/** Only credit StudyCraft notes when a real word of the topic appears in the question, so unrelated notes are not shown. */
+const matched = (used: Msg['used'], question: string, ctx: Ctx | null) => {
+  const words = new Set(`${question} ${ctx?.topic ?? ''}`.toLowerCase().match(/[a-z]{5,}/g) ?? []);
+  return (used ?? []).filter(u => (u.topic.toLowerCase().match(/[a-z]{5,}/g) ?? []).some(w => words.has(w)));
+};
+
+function StyleSheet({ mode, onPick, onClose }: { mode: string; onPick: (m: string) => void; onClose: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null; box.current?.querySelector<HTMLElement>('[aria-checked=true]')?.focus();
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', k); return () => { window.removeEventListener('keydown', k); back?.focus(); };
+  }, [onClose]);
+  return (
+    <div className="backdrop" onClick={onClose}><div ref={box} className="sheet" role="dialog" aria-modal="true" aria-label="How should Studify explain?" onClick={e => e.stopPropagation()}>
+      <div className="row"><h2 style={{ fontSize: 20 }}>How should Studify explain?</h2><button className="btn btn--ghost" style={{ minHeight: 44, color: 'inherit' }} onClick={onClose}>Close</button></div>
+      <div className="sheet-body stack" style={{ gap: 8 }} role="radiogroup" aria-label="Style">{MODES.map(([k, l]) => (
+        <button key={k} className="opt" role="radio" aria-checked={mode === k} onClick={() => onPick(k)}>{l}{mode === k && <Check size={18} aria-hidden style={{ marginLeft: 'auto' }} />}</button>))}</div></div></div>);
+}
+
 function LessonPicker({ onStart, disabled }: { onStart: (c: Ctx) => void; disabled: boolean }) {
   const [subjects, setSubjects] = useState<{ id: string; name: string }[]>([]); const [sid, setSid] = useState(''); const [topics, setTopics] = useState<{ id: string; name: string }[]>([]); const [topic, setTopic] = useState(''); const [other, setOther] = useState('');
   useEffect(() => { supabase!.from('subjects').select('id,name').eq('category', 'health').order('sort_order').then(({ data }) => { const l = (data ?? []) as { id: string; name: string }[]; setSubjects(l); if (l[0]) setSid(l[0].id); }); }, []);
   useEffect(() => { if (!sid) return; setTopic(''); supabase!.rpc('get_quiz_topics', { p_subject: sid }).then(({ data }) => setTopics(((data ?? []) as { id: string; name: string }[]).filter(t => t.name !== 'General'))); }, [sid]);
   const subj = subjects.find(s => s.id === sid)?.name ?? ''; const name = other.trim() || topic;
   return (
-    <div className="panel stack" style={{ gap: 10 }}>
-      <h2 style={{ fontSize: 18 }}>Learn a topic with Studify</h2>
+    <details className="panel acc"><summary>Learn a topic step by step</summary><div className="acc-body">
       <p className="muted" style={{ fontSize: 13 }}>Pick what you are studying. Studify teaches it in short steps and checks you understood each one.</p>
       <div className="field"><label htmlFor="ls">Subject</label><select id="ls" value={sid} onChange={e => setSid(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
       <div className="field"><label htmlFor="lt">Topic</label><select id="lt" value={topic} onChange={e => { setTopic(e.target.value); setOther(''); }}><option value="">Choose a topic</option>{topics.map(t => <option key={t.id} value={t.name}>{t.name}</option>)}</select></div>
       <div className="field"><label htmlFor="lo">Or type the concept you are stuck on</label><input id="lo" value={other} onChange={e => setOther(e.target.value)} maxLength={80} placeholder="e.g. how the nephron concentrates urine" /></div>
       <button className="btn btn--amber" disabled={disabled || !name} onClick={() => onStart({ subject: subj, topic: name })}>Teach me this</button>
-    </div>);
+    </div></details>);
 }
 
 function Chat({ firstLeft, uid }: { firstLeft: number | null; uid: string }) {
@@ -38,7 +58,9 @@ function Chat({ firstLeft, uid }: { firstLeft: number | null; uid: string }) {
   const [msgs, setMsgs] = useState<Msg[]>(saved?.msgs ?? []); const [ctx, setCtx] = useState<Ctx | null>(saved?.ctx ?? null); const [input, setInput] = useState(''); const [mode, setMode] = useState('simple'); const [busy, setBusy] = useState(false);
   const [save, setSave] = useState<{ i: number; front: string; back: string; note: string | null; busy: boolean } | null>(null);
   const [error, setError] = useState<string | null>(null); const [left, setLeft] = useState<number | null>(firstLeft); const [copied, setCopied] = useState<number | null>(null); const end = useRef<HTMLDivElement>(null); const box = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, busy]);
+  const [sp, setSp] = useSearchParams(); const ask = sp.get('t') ? { subject: sp.get('s') ?? '', topic: sp.get('t')!.slice(0, 80) } : null;
+  const [styleOpen, setStyleOpen] = useState(false); const [info, setInfo] = useState(false); const closeStyle = useCallback(() => setStyleOpen(false), []);
+  useEffect(() => { if (msgs.length > 0 || busy) end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, busy]);
   useEffect(() => { try { localStorage.setItem(key, JSON.stringify({ msgs: msgs.slice(-30), ctx })); } catch { /* storage may be unavailable */ } }, [msgs, ctx, key]);
 
   const send = async (text: string, useMode = mode, useCtx: Ctx | null = ctx) => {
@@ -66,13 +88,18 @@ function Chat({ firstLeft, uid }: { firstLeft: number | null; uid: string }) {
   const explainBack = () => { setMode('explainback'); setInput('Let me explain it in my own words: '); setTimeout(() => { box.current?.focus(); }, 0); };
 
   return (
-    <div className="stack" style={{ gap: 'var(--space-3)' }}>
+    <div className="stack" style={{ gap: 'var(--space-3)', minHeight: 'calc(100dvh - 210px)' }}>
       <div className="row"><h1>Studify</h1>{msgs.length > 0 && <button className="iconbtn" aria-label="Start a new conversation" onClick={reset}><RotateCcw size={20} aria-hidden /></button>}</div>
-      <p className="muted" style={{ fontSize: 13 }}>{left === null ? '' : `${left} questions left today. `}Studify is an AI tutor and can make mistakes. It teaches concepts and cannot advise on real patients. Check important facts with your lecturers and textbooks.</p>
+      <div className="row" style={{ gap: 8 }}><p className="muted" style={{ fontSize: 13 }}>AI tutor. It can make mistakes.{left === null ? '' : ` ${left} ${left === 1 ? 'question' : 'questions'} left today.`}</p>
+        <button className="iconbtn" aria-label="About Studify" aria-expanded={info} onClick={() => setInfo(o => !o)}><Info size={20} aria-hidden /></button></div>
+      {info && <div className="panel" style={{ padding: 16 }}><p style={{ fontSize: 14 }}>Studify is an AI tutor and can make mistakes. It teaches concepts and cannot advise on real patients. Check important facts with your lecturers and textbooks.</p></div>}
+      {ask && <div className="panel stack" style={{ gap: 10 }}><p style={{ color: 'inherit' }}>Start a lesson on <strong>{ask.topic}</strong>{ask.subject && ` (${ask.subject})`}?</p>
+        <div className="row" style={{ justifyContent: 'flex-start', gap: 8 }}><button className="btn btn--amber" style={{ minHeight: 44, padding: '0 18px' }} disabled={busy || left === 0} onClick={() => { const c = ask; setSp({}, { replace: true }); lesson(c); }}>Start lesson</button><button className="btn btn--ghost" style={{ minHeight: 44 }} onClick={() => setSp({}, { replace: true })}>Not now</button></div></div>}
       {ctx && <p className="muted" style={{ fontSize: 13 }}>Studying: <strong>{ctx.subject} · {ctx.topic}</strong></p>}
-      {msgs.length === 0 && <LessonPicker onStart={lesson} disabled={busy || left === 0} />}
-      <div className="range-row" role="group" aria-label="How should Studify explain?">{MODES.map(([k, l]) => <button key={k} className={mode === k ? 'btn btn--amber' : 'btn'} style={{ minHeight: 38, padding: '0 12px', fontSize: 13 }} aria-pressed={mode === k} onClick={() => (k === 'explainback' ? explainBack() : setMode(k))}>{l}</button>)}</div>
-      {msgs.length === 0 && <div className="stack" style={{ gap: 8 }}><p className="muted">Or ask in your own words, or try one of these.</p>{STARTERS.map(s => <button key={s} className="opt" onClick={() => send(s)}>{s}</button>)}</div>}
+      {mode !== 'lesson' && <button className="pill" style={{ alignSelf: 'flex-start' }} aria-haspopup="dialog" onClick={() => setStyleOpen(true)}>Style: {MODES.find(m => m[0] === mode)?.[1] ?? 'Just answer'}<ChevronDown size={16} aria-hidden /></button>}
+      {styleOpen && <StyleSheet mode={mode} onClose={closeStyle} onPick={k => { setStyleOpen(false); if (k === 'explainback') explainBack(); else setMode(k); }} />}
+      {msgs.length === 0 && !ask && <><LessonPicker onStart={lesson} disabled={busy || left === 0} />
+        <div className="stack" style={{ gap: 8 }}><p className="muted">Ask in your own words below, or try one of these.</p>{STARTERS.map(s => <button key={s} className="opt" onClick={() => send(s)}>{s}</button>)}</div></>}
       <div className="stack" style={{ gap: 8 }} aria-live="polite">{msgs.map((m, i) => (
         <div key={i} className="tg-row" style={{ alignItems: m.role === 'user' ? 'flex-end' : 'flex-start' }}>
           <div className={`tg-b ${m.role === 'user' ? 'out' : 'in'}`} style={{ maxWidth: m.role === 'user' ? '86%' : '96%', userSelect: 'text', WebkitUserSelect: 'text' }}>
@@ -80,7 +107,7 @@ function Chat({ firstLeft, uid }: { firstLeft: number | null; uid: string }) {
           {m.role === 'assistant' && <div className="row" style={{ gap: 12, justifyContent: 'flex-start', flexWrap: 'wrap' }}>
             <button className="linklike" style={{ fontSize: 12, display: 'inline-flex', gap: 4, alignItems: 'center' }} onClick={() => copy(i)}><Copy size={13} aria-hidden />{copied === i ? 'Copied' : 'Copy'}</button>
             <button className="linklike" style={{ fontSize: 12, display: 'inline-flex', gap: 4, alignItems: 'center' }} onClick={() => openSave(i)}><Layers size={13} aria-hidden />Save as flashcard</button>
-            {m.used && m.used.length > 0 && <span className="muted" style={{ fontSize: 12, display: 'inline-flex', gap: 4, alignItems: 'center' }}><BookOpen size={13} aria-hidden />Used StudyCraft material: {m.used.map(u => u.topic).join(', ')}</span>}</div>}
+            {matched(m.used, msgs[i - 1]?.content ?? '', ctx).length > 0 && <span className="muted" style={{ fontSize: 12, display: 'inline-flex', gap: 4, alignItems: 'center' }}><BookOpen size={13} aria-hidden />Used StudyCraft material: {matched(m.used, msgs[i - 1]?.content ?? '', ctx).map(u => u.topic).join(', ')}</span>}</div>}
           {save && save.i === i && <div className="panel stack" style={{ gap: 8, width: '100%' }}>
             <div className="field"><label htmlFor="sf">Front (question)</label><textarea id="sf" style={{ minHeight: 70 }} value={save.front} maxLength={400} onChange={e => setSave({ ...save, front: e.target.value })} /></div>
             <div className="field"><label htmlFor="sb">Back (answer). Shorten it to the key points.</label><textarea id="sb" style={{ minHeight: 110 }} value={save.back} maxLength={900} onChange={e => setSave({ ...save, back: e.target.value })} /></div>
@@ -89,11 +116,11 @@ function Chat({ firstLeft, uid }: { firstLeft: number | null; uid: string }) {
             <div className="row" style={{ gap: 8, justifyContent: 'flex-start' }}><button className="btn btn--amber" style={{ minHeight: 40, padding: '0 16px' }} disabled={save.busy || !save.front.trim() || !save.back.trim()} onClick={() => void doSave()}>Save card</button><button className="btn btn--ghost" style={{ minHeight: 40, padding: '0 14px' }} onClick={() => setSave(null)}>Close</button></div></div>}
         </div>))}
         {busy && <div className="tg-row" style={{ alignItems: 'flex-start' }}><div className="tg-b in" aria-busy="true"><span className="muted">Studify is thinking…</span></div></div>}
-        <div ref={end} /></div>
-      {msgs.length > 0 && !busy && <div className="range-row" role="group" aria-label="Quick replies">{QUICK.map(q => <button key={q[0]} className="btn btn--ghost" style={{ minHeight: 38, padding: '0 12px', fontSize: 13 }} onClick={() => quick(q)}>{q[0]}</button>)}
-        <button className="btn btn--ghost" style={{ minHeight: 38, padding: '0 12px', fontSize: 13 }} onClick={explainBack}>Let me explain it back</button></div>}
+        <div ref={end} style={{ scrollMarginBottom: 240 }} /></div>
+      {msgs.length > 0 && !busy && <div className="hscroll" role="group" aria-label="Quick replies">{QUICK.map(q => <button key={q[0]} className="pill" onClick={() => quick(q)}>{q[0]}</button>)}
+        <button className="pill" onClick={explainBack}>Let me explain it back</button></div>}
       {error && <div className="error" role="alert">{error}</div>}
-      <form className="composer row" onSubmit={submit} style={{ alignItems: 'flex-end', gap: 8 }}>
+      <form className="composer row" onSubmit={submit} style={{ alignItems: 'flex-end', gap: 8, marginTop: 'auto' }}>
         <label htmlFor="mm" className="sr">Ask Studify</label>
         <textarea id="mm" ref={box} className="tg-input" rows={2} value={input} onChange={e => setInput(e.target.value)} maxLength={1000} placeholder="Ask about a concept you find hard" disabled={left === 0}
           onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer: fine)').matches) { e.preventDefault(); void send(input); } }} />

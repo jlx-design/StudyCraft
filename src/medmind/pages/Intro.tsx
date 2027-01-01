@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import Logo from '../components/Logo';
 
 const STEPS = [
-  { title: 'Build your foundation', body: 'Explore medical and allied-health subjects through structured revision, essential concepts, diagrams, and concise clinical summaries.' },
+  { title: 'Build your foundation', body: 'Explore health, science and technology subjects through structured revision, essential concepts, diagrams, and concise summaries.' },
   { title: 'Strengthen your knowledge', body: 'Use active recall, challenging questions, and targeted revision to identify weaknesses and build lasting understanding.' },
   { title: 'Challenge your limits', body: 'Race against real students, challenge friends, and test your knowledge in competitive learning battles.' },
 ];
@@ -18,7 +18,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
           <circle className="ring r2" cx="130" cy="130" r="100" fill="none" stroke="rgba(152,178,250,.55)" strokeWidth="2" strokeLinecap="round" strokeDasharray="90 540" /></svg>
           <Logo size={104} /></div>
         <h1>StudyCraft</h1>
-        <h2 style={{ color: 'var(--amber-400)' }}>Learn. Master. Compete.</h2>
+        <h2 style={{ color: 'var(--gold, var(--amber-400))' }}>Learn. Master. Compete.</h2>
         <p className="lede">Your knowledge is your greatest asset. Build it, test it, and master it.</p>
       </div>
       <button className="btn btn--amber" onClick={() => setI(0)}>Get started</button>

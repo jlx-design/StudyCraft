@@ -165,7 +165,7 @@ export default function StudyCalendar({ isGuest }: { isGuest: boolean }) {
               <button className="linklike" aria-label={`Delete ${x.title}`} onClick={() => void delSession(x.id)}><Trash2 size={16} aria-hidden /></button></div>
           </div>))}
         {day?.exams.map(x => <div key={x.id} className="row" style={{ justifyContent: 'flex-start', gap: 8 }}><i className="sc-dot sc-ex" /><strong>{x.title}</strong><span className="muted">{KINDS.find(k => k[0] === x.kind)?.[1]}</span></div>)}
-        {day?.friday && <div className="row" style={{ justifyContent: 'flex-start', gap: 8 }}><i className="sc-dot sc-fr" /><span>Friday: StudyCraft Bonanza is open.</span> <Link to="/bonanza" style={{ color: 'var(--amber-400)' }}>Open</Link></div>}
+        {day?.friday && <div className="row" style={{ justifyContent: 'flex-start', gap: 8 }}><i className="sc-dot sc-fr" /><span>Friday: StudyCraft Bonanza is open.</span> <Link to="/bonanza" style={{ color: 'var(--gold, var(--amber-400))' }}>Open</Link></div>}
         {items.map((i, k) => (
           <div key={`${i.exam_id}${i.topic_id ?? i.item}${k}`} className="stack" style={{ gap: 6, padding: '8px 0', borderTop: '1px solid var(--white-12, rgba(255,255,255,.12))' }}>
             <div className="row" style={{ justifyContent: 'flex-start', gap: 8, alignItems: 'flex-start' }}>

@@ -45,7 +45,7 @@ export default function GuestPanel() {
             <input id="g-pass" type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} autoComplete="new-password" required />
           </div>
           {error && <div className="error" role="alert">{error}</div>}
-          {notice && <p role="status" style={{ color: 'var(--amber-400)' }}>{notice}</p>}
+          {notice && <p role="status" style={{ color: 'var(--gold, var(--amber-400))' }}>{notice}</p>}
           <button className="btn btn--amber" disabled={busy || !email || password.length < 8}>{busy ? 'Working' : 'Create account'}</button>
           <button type="button" className="btn btn--ghost" onClick={() => setOpen(false)}>Cancel</button>
         </form>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Lock } from 'lucide-react';
+import { Check, Lock, MessagesSquare, Settings as SettingsIcon, Users } from 'lucide-react';
+import { CardIcon } from '../components/CardLink';
 import { supabase } from '../lib/supabase';
 import { MAX_LEVEL, THEMES, xpForLevel, type ThemeId } from '../lib/themes';
 import { useProgress } from '../lib/progress';
@@ -64,6 +65,10 @@ export default function Profile({ theme }: { theme: ThemeCtl }) {
   return (
     <div className="stack" style={{ gap: 'var(--space-5)' }}>
       <h1>You</h1>
+      <nav className="quick3" aria-label="Shortcuts">
+        {([['/messages', 'Messages', MessagesSquare], ['/connect', 'Connect', Users], ['/settings', 'Settings', SettingsIcon]] as const).map(([to, label, icon]) => (
+          <Link key={to} to={to} className="panel" style={{ padding: '14px 6px' }}><CardIcon icon={icon} size={26} />{label}</Link>))}
+      </nav>
       <div className="panel stack" style={{ gap: 14 }}>
         <div className="row" style={{ justifyContent: 'flex-start', gap: 16, alignItems: 'center' }}>
           <Avatar name={shown} size={76} ring src={avatarSrc(me.avatar)} />
@@ -73,7 +78,7 @@ export default function Profile({ theme }: { theme: ThemeCtl }) {
           </div>
         </div>
         {!me.is_guest && <div className="row" style={{ justifyContent: 'flex-start', gap: 16 }}>
-          <label className="linklike" style={{ cursor: 'pointer', color: 'var(--amber-400)' }}>{photoBusy ? 'Working' : me.avatar ? 'Change photo' : 'Add a photo'}
+          <label className="linklike" style={{ cursor: 'pointer', color: 'var(--gold, var(--amber-400))' }}>{photoBusy ? 'Working' : me.avatar ? 'Change photo' : 'Add a photo'}
             <input type="file" accept="image/*" hidden disabled={photoBusy} onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) choosePhoto(f); }} /></label>
           {me.avatar && <button className="linklike" disabled={photoBusy} onClick={removePhoto}>Remove photo</button>}</div>}
         {photoError && <div className="error" role="alert">{photoError}</div>}
@@ -94,7 +99,7 @@ export default function Profile({ theme }: { theme: ThemeCtl }) {
               <span className="muted">Show me in Find, so other students can follow and message me. Shown: name, username, level, about line and photo.</span></label>
             <label className="row" style={{ justifyContent: 'flex-start', gap: 10 }}><input type="checkbox" checked={allowMsg} disabled={me.is_guest} onChange={e => setAllowMsg(e.target.checked)} />
               <span className="muted">Allow messages from anyone. Turn off to receive messages only from friends and people you have already written to.</span></label>
-            {me.is_guest && <p className="muted">Guests cannot choose a username. <Link to="/settings" style={{ color: 'var(--amber-400)' }}>Create an account</Link> to connect with classmates.</p>}
+            {me.is_guest && <p className="muted">Guests cannot choose a username. <Link to="/settings" style={{ color: 'var(--gold, var(--amber-400))' }}>Create an account</Link> to connect with classmates.</p>}
             {formError && <div className="error" role="alert">{formError}</div>}
             <button className="btn btn--amber" disabled={busy}>{busy ? 'Saving' : 'Save profile'}</button>
           </form>)}
@@ -124,11 +129,5 @@ export default function Profile({ theme }: { theme: ThemeCtl }) {
               <span className="row" style={{ width: '100%' }}><strong>{t.name}</strong>{locked ? <Lock size={16} aria-hidden /> : on ? <Check size={18} aria-hidden /> : null}</span>
               <span className="muted" style={{ textAlign: 'left' }}>{locked ? `Unlocks at Level ${t.level} (${xpForLevel(t.level)} XP)` : t.note}</span>
             </button>); })}</div></section>
-
-      <div className="list">
-        <Link to="/messages" className="row" style={{ padding: '16px 0', color: 'inherit', textDecoration: 'none' }}><div><strong>Messages</strong><p className="muted">Chat with your friends</p></div><span aria-hidden>›</span></Link>
-        <Link to="/connect" className="row" style={{ padding: '16px 0', color: 'inherit', textDecoration: 'none' }}><div><strong>Connect</strong><p className="muted">Find classmates and manage friends</p></div><span aria-hidden>›</span></Link>
-        <Link to="/settings" className="row" style={{ padding: '16px 0', color: 'inherit', textDecoration: 'none' }}><div><strong>Settings</strong><p className="muted">Account, privacy and about</p></div><span aria-hidden>›</span></Link>
-      </div>
     </div>);
 }
