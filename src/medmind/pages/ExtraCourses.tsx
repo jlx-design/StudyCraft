@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import CourseIcon from '../components/CourseIcon';
 
 export interface Extra { id: string; title: string; provider: string; url: string; category: string; description: string; certificate: string; duration: string; verified_on: string | null; status: string | null; certificate_url: string | null }
 export const CATEGORY: Record<string, string> = { coding: 'Coding', ai: 'AI literacy', data: 'Data', health: 'Health', other: 'Other' };
@@ -18,8 +19,10 @@ function Card({ c, isGuest, onChanged }: { c: Extra; isGuest: boolean; onChanged
   };
   return (
     <section className="panel stack" style={{ gap: 10 }}>
-      <div><span className="muted" style={{ fontSize: 12, letterSpacing: '.06em' }}>{CATEGORY[c.category]?.toUpperCase()} · {c.provider}</span>
-        <h2 style={{ fontSize: 18, marginTop: 2 }}>{c.title}</h2></div>
+      <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+        <CourseIcon title={c.title} provider={c.provider} category={c.category} />
+        <div style={{ minWidth: 0 }}><span className="muted" style={{ fontSize: 12, letterSpacing: '.06em' }}>{CATEGORY[c.category]?.toUpperCase()} · {c.provider}</span>
+          <h2 style={{ fontSize: 18, marginTop: 2 }}>{c.title}</h2></div></div>
       <p>{c.description}</p>
       <p className="muted" style={{ fontSize: 13 }}><strong style={{ color: 'inherit' }}>{CERT[c.certificate]}</strong>{c.duration ? ` · ${c.duration}` : ''}{c.verified_on ? ` · checked ${new Date(c.verified_on).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</p>
       <a href={c.url} target="_blank" rel="noopener noreferrer" className="btn btn--amber" style={{ textDecoration: 'none', display: 'inline-flex', gap: 8, alignItems: 'center', justifyContent: 'center' }}>Open course <ExternalLink size={16} aria-hidden /></a>
