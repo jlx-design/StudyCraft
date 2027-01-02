@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BookOpen, Check, ChevronDown, Copy, Info, Layers, RotateCcw, Send } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { useSubjectOptions, SubjectOptionList } from '../lib/subjectOptions';
 import Markdown from '../components/Markdown';
 import Sheet from '../components/Sheet';
 import MedMeLite from './MedMeLite';
@@ -31,14 +32,14 @@ function StyleSheet({ mode, onPick, onClose }: { mode: string; onPick: (m: strin
 }
 
 function LessonPicker({ onStart, disabled }: { onStart: (c: Ctx) => void; disabled: boolean }) {
-  const [subjects, setSubjects] = useState<{ id: string; name: string }[]>([]); const [sid, setSid] = useState(''); const [topics, setTopics] = useState<{ id: string; name: string }[]>([]); const [topic, setTopic] = useState(''); const [other, setOther] = useState('');
-  useEffect(() => { supabase!.from('subjects').select('id,name').eq('category', 'health').order('sort_order').then(({ data }) => { const l = (data ?? []) as { id: string; name: string }[]; setSubjects(l); if (l[0]) setSid(l[0].id); }); }, []);
+  const so = useSubjectOptions(); const [sid, setSid] = useState(''); const [topics, setTopics] = useState<{ id: string; name: string }[]>([]); const [topic, setTopic] = useState(''); const [other, setOther] = useState('');
+  useEffect(() => { if (!sid && so.all[0]) setSid(so.all[0].id); }, [so.all, sid]);
   useEffect(() => { if (!sid) return; setTopic(''); supabase!.rpc('get_quiz_topics', { p_subject: sid }).then(({ data }) => setTopics(((data ?? []) as { id: string; name: string }[]).filter(t => t.name !== 'General'))); }, [sid]);
-  const subj = subjects.find(s => s.id === sid)?.name ?? ''; const name = other.trim() || topic;
+  const subj = so.all.find(s => s.id === sid)?.name ?? ''; const name = other.trim() || topic;
   return (
     <details className="panel acc"><summary>Learn a topic step by step</summary><div className="acc-body">
       <p className="muted" style={{ fontSize: 13 }}>Pick what you are studying. Studify teaches it in short steps and checks you understood each one.</p>
-      <div className="field"><label htmlFor="ls">Subject</label><select id="ls" value={sid} onChange={e => setSid(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+      <div className="field"><label htmlFor="ls">Subject</label><select id="ls" value={sid} onChange={e => setSid(e.target.value)}><SubjectOptionList mine={so.mine} rest={so.rest} /></select></div>
       <div className="field"><label htmlFor="lt">Topic</label><select id="lt" value={topic} onChange={e => { setTopic(e.target.value); setOther(''); }}><option value="">Choose a topic</option>{topics.map(t => <option key={t.id} value={t.name}>{t.name}</option>)}</select></div>
       <div className="field"><label htmlFor="lo">Or type the concept you are stuck on</label><input id="lo" value={other} onChange={e => setOther(e.target.value)} maxLength={80} placeholder="e.g. how the nephron concentrates urine" /></div>
       <button className="btn btn--amber" disabled={disabled || !name} onClick={() => onStart({ subject: subj, topic: name })}>Teach me this</button>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase';
+import { useSubjectOptions, SubjectOptionList } from '../lib/subjectOptions';
 
 interface Player { user_id: string; name: string; ready: boolean; score: number; is_me: boolean; answered: boolean }
 interface Opt { id: string; body: string }
@@ -18,15 +19,15 @@ const LABELS = 'ABCDEFGH';
 const KEY = 'medmind.room'; // lets a refresh rejoin the same match
 
 function RaceHome({ onEnter }: { onEnter: (id: string) => void }) {
-  const [subjects, setSubjects] = useState<{ id: string; name: string }[] | null>(null);
+  const so = useSubjectOptions();
   const [subject, setSubject] = useState(''); const [count, setCount] = useState(5); const [secs, setSecs] = useState(15); const [ranked, setRanked] = useState(false);
   const [code, setCode] = useState(''); const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null);
   const [medals, setMedals] = useState<Record<string, number>>({}); const [history, setHistory] = useState<HistoryRow[] | null>(null);
   useEffect(() => {
-    supabase!.from('subjects').select('id,name').eq('category', 'health').order('sort_order').then(({ data }) => { setSubjects(data ?? []); if (data?.[0]) setSubject(data[0].id); });
     supabase!.from('medals').select('tier').then(({ data }) => { const m: Record<string, number> = {}; (data ?? []).forEach(r => { m[r.tier] = (m[r.tier] ?? 0) + 1; }); setMedals(m); });
     supabase!.rpc('my_match_history').then(({ data }) => setHistory((data ?? []) as HistoryRow[]));
   }, []);
+  useEffect(() => { if (!subject && so.all[0]) setSubject(so.all[0].id); }, [so.all, subject]);
   const go = async (fn: () => PromiseLike<{ data: { room_id: string } | null; error: { message: string } | null }>) => {
     setBusy(true); setError(null); const { data, error: e } = await fn(); setBusy(false);
     if (e || !data) { setError(e?.message ?? 'Something went wrong. Please try again.'); return; } onEnter(data.room_id);
@@ -38,7 +39,7 @@ function RaceHome({ onEnter }: { onEnter: (id: string) => void }) {
       <p className="lede">Challenge a friend to a live head-to-head. The server runs the clock and the scoring.</p>
       <section className="stack"><h2>Create a room</h2>
         <div className="field"><label htmlFor="rs">Subject</label>
-          <select id="rs" value={subject} onChange={e => setSubject(e.target.value)}>{(subjects ?? []).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+          <select id="rs" value={subject} onChange={e => setSubject(e.target.value)}><SubjectOptionList mine={so.mine} rest={so.rest} /></select></div>
         <div className="seg" role="radiogroup" aria-label="Questions">{[3, 5, 10].map(n => <button key={n} role="radio" aria-checked={count === n} onClick={() => setCount(n)}>{n} questions</button>)}</div>
         <div className="seg" role="radiogroup" aria-label="Seconds per question">{[10, 15, 20].map(n => <button key={n} role="radio" aria-checked={secs === n} onClick={() => setSecs(n)}>{n} sec</button>)}</div>
         <div className="seg" role="radiogroup" aria-label="Match type">

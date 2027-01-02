@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, Flame, Plus, RotateCcw, Search, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { useSubjectOptions, SubjectOptionList } from '../lib/subjectOptions';
 
 interface Deck { subject_id: string | null; subject: string | null; topic_id: string | null; topic: string | null; total: number; due: number }
 interface Stats { total: number; due: number; new: number; learning: number; mastered: number; reviewed_today: number; streak: number; retention: number | null; reviews_30d: number; decks: Deck[]; days: { d: string; n: number }[] }
@@ -125,9 +126,9 @@ function Browse({ onClose, onChanged }: { onClose: () => void; onChanged: () => 
 }
 
 function AddPanel({ onAdded }: { onAdded: (notice: string) => void }) {
-  const [subjects, setSubjects] = useState<Opt[]>([]); const [sid, setSid] = useState(''); const [topics, setTopics] = useState<Opt[]>([]); const [tid, setTid] = useState(''); const [count, setCount] = useState(10);
+  const so = useSubjectOptions(); const [sid, setSid] = useState(''); const [topics, setTopics] = useState<Opt[]>([]); const [tid, setTid] = useState(''); const [count, setCount] = useState(10);
   const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null); const [front, setFront] = useState(''); const [back, setBack] = useState('');
-  useEffect(() => { supabase!.from('subjects').select('id,name').eq('category', 'health').order('sort_order').then(({ data }) => { const l = (data ?? []) as Opt[]; setSubjects(l); if (l[0]) setSid(l[0].id); }); }, []);
+  useEffect(() => { if (!sid && so.all[0]) setSid(so.all[0].id); }, [so.all, sid]);
   useEffect(() => { if (!sid) return; setTid(''); supabase!.rpc('get_quiz_topics', { p_subject: sid }).then(({ data }) => setTopics(((data ?? []) as Opt[]).filter(t => t.name !== 'General'))); }, [sid]);
   const run = async (fn: () => PromiseLike<{ data: unknown; error: { message: string } | null }>, ok: (n: number) => string) => {
     setBusy(true); setError(null); const { data, error: e } = await fn(); setBusy(false); if (e) { setError(msg(e)); return false; } onAdded(ok(Number(data))); return true;
@@ -140,7 +141,7 @@ function AddPanel({ onAdded }: { onAdded: (notice: string) => void }) {
   return (
     <section className="panel stack" style={{ gap: 12 }}>
       <h2 style={{ fontSize: 18 }}>Add cards</h2>
-      <div className="field"><label htmlFor="fs">Subject</label><select id="fs" value={sid} onChange={e => setSid(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+      <div className="field"><label htmlFor="fs">Subject</label><select id="fs" value={sid} onChange={e => setSid(e.target.value)}><SubjectOptionList mine={so.mine} rest={so.rest} /></select></div>
       <div className="field"><label htmlFor="ft">Topic</label><select id="ft" value={tid} onChange={e => setTid(e.target.value)}><option value="">Choose a topic</option>{topics.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select></div>
       <div className="row" style={{ gap: 8 }}>
         <div className="field" style={{ flex: 1 }}><label htmlFor="fn">How many</label><select id="fn" value={count} onChange={e => setCount(Number(e.target.value))}>{[5, 10, 15, 25].map(n => <option key={n} value={n}>{n} cards</option>)}</select></div>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactEl
 import { Link, useNavigate } from 'react-router-dom';
 import { BookOpen, Check, Layers, RotateCcw, Search, Target, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { useSubjectOptions, SubjectOptionList } from '../lib/subjectOptions';
 import { presentOptions, type DisplayOption } from '../lib/quiz';
 
 interface Point { subject: string; topic: string; text: string }
@@ -83,11 +84,11 @@ export default function MedMeLite() {
   const [q, setQ] = useState(''); const [res, setRes] = useState<{ points: Point[]; topics: TopicHit[] } | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<View>(null); const [fc, setFc] = useState<FcStats | null>(null); const [weak, setWeak] = useState<Weak[] | null>(null); const [showWeak, setShowWeak] = useState(false);
   const [joined, setJoined] = useState<boolean | null>(null); const [wl, setWl] = useState(false); const [picker, setPicker] = useState(false);
-  const [subjects, setSubjects] = useState<{ id: string; name: string }[]>([]); const [sid, setSid] = useState(''); const [topics, setTopics] = useState<{ id: string; name: string }[]>([]);
+  const so = useSubjectOptions(); const [sid, setSid] = useState(''); const [topics, setTopics] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => { if (!sid && so.all[0]) setSid(so.all[0].id); }, [so.all, sid]);
   useEffect(() => {
     supabase!.rpc('fc_stats').then(({ data }) => { if (data) setFc(data as FcStats); });
     supabase!.from('feature_waitlist').select('feature').eq('feature', 'medme').maybeSingle().then(({ data }) => setJoined(!!data));
-    supabase!.from('subjects').select('id,name').eq('category', 'health').order('sort_order').then(({ data }) => { const l = (data ?? []) as { id: string; name: string }[]; setSubjects(l); if (l[0]) setSid(l[0].id); });
     const to = new Date().toISOString().slice(0, 10); const from = new Date(Date.now() - 90 * DAY).toISOString().slice(0, 10);
     supabase!.rpc('my_topic_performance', { p_from: from, p_to: to }).then(({ data, error: e }) => { if (e) return; setWeak(((data ?? []) as Weak[]).filter(w => w.topic_id && w.answered >= 5 && w.accuracy < 70).sort((a, b) => a.accuracy - b.accuracy).slice(0, 6)); });
   }, []);
@@ -130,7 +131,7 @@ export default function MedMeLite() {
               <Link to={`/quiz?s=${w.subject_id}&t=${w.topic_id}`} className="btn btn--ghost" style={{ minHeight: 40, padding: '0 14px', textDecoration: 'none', display: 'grid', placeItems: 'center' }}>Quiz</Link></div></div>))}</section>}
 
       {!view && picker && <section className="panel stack" style={{ gap: 10 }}><h2 style={{ fontSize: 18 }}>Pick a topic</h2>
-        <div className="field"><label htmlFor="ms">Subject</label><select id="ms" value={sid} onChange={e => setSid(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+        <div className="field"><label htmlFor="ms">Subject</label><select id="ms" value={sid} onChange={e => setSid(e.target.value)}><SubjectOptionList mine={so.mine} rest={so.rest} /></select></div>
         {topics.slice(0, 14).map(t => <div key={t.id} className="row" style={{ gap: 8 }}><span style={{ minWidth: 0 }}>{t.name}</span><span className="row" style={{ gap: 8, flex: 'none' }}>
           <button className="btn btn--amber" style={{ minHeight: 40, padding: '0 14px' }} onClick={() => setView({ kind: 'learn', topic: pk(t.id, t.name, sid) })}>Learn</button>
           <button className="btn" style={{ minHeight: 40, padding: '0 14px' }} onClick={() => cardsFor(pk(t.id, t.name, sid))}>Cards</button></span></div>)}</section>}
