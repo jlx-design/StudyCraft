@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const rpc = vi.fn();
 vi.mock('../lib/supabase', () => ({
-  supabase: { rpc: (...a: unknown[]) => rpc(...a), from: () => ({ select: () => ({ eq: () => ({ order: () => Promise.resolve({ data: [] }) }) }) }) },
+  supabase: { auth: { getUser: () => Promise.resolve({ data: { user: null } }) }, rpc: (...a: unknown[]) => rpc(...a), from: () => ({ select: () => ({ eq: () => ({ order: () => Promise.resolve({ data: [] }) }) }) }) },
 }));
 import Flashcards from './Flashcards';
 
